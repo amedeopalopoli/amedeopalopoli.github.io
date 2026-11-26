@@ -9,7 +9,8 @@
 <meta name="author" content="{{ $fullName }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta name="theme-color" content="#0b1020">
-<link rel="icon" href="{{ site.Params.profileImage | relURL }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ site.Params.profileImage | relURL }}">
 
 <meta property="og:type" content="{{ if .IsHome }}profile{{ else }}website{{ end }}">
 <meta property="og:site_name" content="{{ site.Title }}">
