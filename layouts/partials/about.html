@@ -1,0 +1,40 @@
+<section class="resume-section hero" id="about">
+  <div class="hero-grid">
+    <div class="hero-text reveal">
+      <span class="eyebrow"><span class="dot"></span> Cloud Architect @ Aruba Cloud</span>
+      <h1>{{ .Site.Params.firstName }} <span class="text-gradient">{{ .Site.Params.lastName }}</span></h1>
+      <div class="hero-meta">
+        <span><i class="fa-solid fa-location-dot"></i> {{ .Site.Params.address }}</span>
+        <a href="mailto:{{ substr .Site.Params.email 0 5 }}-remove-{{ substr .Site.Params.email 5 }}" class="js-mail"><i class="fa-regular fa-envelope"></i> {{ substr .Site.Params.email 0 5 }}<span style="display:none">-remove-</span>{{ substr .Site.Params.email 5 }}</a>
+      </div>
+      <div class="hero-bio">{{ .Content }}</div>
+      <div class="hero-actions">
+        <a class="btn-pill btn-primary-pill js-scroll-trigger" href="#talks"><i class="fa-solid fa-microphone"></i> Talks</a>
+        {{ range .Site.Params.handles }}
+        <a class="btn-pill" href="{{ .link }}" target="_blank" rel="me noopener">
+          <i class="{{ if .icon }}fa-solid fa-{{ .icon }}{{ else }}fab fa-{{ lower .name }}{{ end }}"></i> {{ .name }}
+        </a>
+        {{ end }}
+      </div>
+    </div>
+    <div class="hero-photo reveal d-lg-none">
+      <img src="{{ .Site.Params.profileImage | relURL }}" alt="{{ .Site.Params.firstName }} {{ .Site.Params.lastName }}" width="220" height="220">
+    </div>
+  </div>
+
+  {{ if .Site.Params.showCertifications }}
+  <div class="cert-block reveal">
+    <h3 class="block-title">{{ i18n "certifications" }}</h3>
+    <ul class="cert-list">
+      {{ range .Site.Data.certifications }}
+      <li>
+        {{ if .proof }}<a href="{{ .proof }}" target="_blank" rel="noopener" title="{{ .description }}">{{ else }}<span title="{{ .description }}">{{ end }}
+          <img src="{{ .badge }}" alt="{{ .name }}" loading="lazy">
+          <span>{{ .name }}</span>
+        {{ if .proof }}</a>{{ else }}</span>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</section>

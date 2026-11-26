@@ -1,0 +1,24 @@
+{{/* Renders one talk. Context: a talk entry from data/talks.json */}}
+<article class="card talk-card reveal{{ if .video }} has-video{{ end }}">
+  {{ with .video }}
+  <div class="video-embed">
+    <button type="button" class="video-facade" data-video="{{ . }}" aria-label="Play video: {{ $.title }}">
+      <img src="https://i.ytimg.com/vi/{{ . }}/hqdefault.jpg" alt="" loading="lazy">
+      <span class="play-btn"><i class="fa-solid fa-play"></i></span>
+    </button>
+  </div>
+  {{ end }}
+  <div class="card-body-x">
+    <div class="card-meta">
+      <span class="chip chip-accent">{{ .event }}</span>
+      {{ with .city }}<span class="chip"><i class="fa-solid fa-location-dot"></i> {{ . }}</span>{{ end }}
+      {{ with .date }}<span class="chip"><i class="fa-regular fa-calendar"></i> {{ time.Format "2 Jan 2006" . }}</span>{{ else }}{{ with $.year }}<span class="chip"><i class="fa-regular fa-calendar"></i> {{ . }}</span>{{ end }}{{ end }}
+    </div>
+    <h3 class="card-title">{{ .title }}</h3>
+    {{ with .fact }}<p class="card-text">{{ . }}</p>{{ end }}
+    <div class="card-links">
+      {{ with .link }}<a class="link-pill" href="{{ . }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Talk page</a>{{ end }}
+      {{ with .video }}<a class="link-pill link-yt" href="https://www.youtube.com/watch?v={{ . }}" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>{{ end }}
+    </div>
+  </div>
+</article>

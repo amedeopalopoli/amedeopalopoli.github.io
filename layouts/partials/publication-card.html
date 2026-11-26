@@ -1,0 +1,12 @@
+<article class="card pub-card reveal">
+  <div class="card-body-x">
+    <div class="card-meta">
+      {{ with .pubtype }}<span class="chip chip-accent">{{ . }}</span>{{ end }}
+      {{ with .year }}<span class="chip"><i class="fa-regular fa-calendar"></i> {{ . }}</span>{{ end }}
+    </div>
+    <h3 class="card-title">{{ .title }}</h3>
+    {{ with .authors }}<p class="card-authors">{{ . }}</p>{{ end }}
+    {{ with .description }}<p class="card-text">{{ . }}</p>{{ end }}
+    {{ with .link }}<div class="card-links"><a class="link-pill" href="{{ . }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Read</a></div>{{ end }}
+  </div>
+</article>

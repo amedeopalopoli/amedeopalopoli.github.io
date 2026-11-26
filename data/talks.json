@@ -1,5 +1,26 @@
 [
   {
+    "title": "Platform API Spec-Driven: la nuova evoluzione dell'Infrastructure as Code",
+    "event": "ContainerDay 2026",
+    "year": 2026,
+    "pubtype": "Conference",
+    "city": "Bologna, Italy",
+    "date": "2026-10-15",
+    "description": "L'Infrastructure as Code ha risolto la riproducibilità, ma lascia agli utenti il compito di comporre risorse di basso livello, e molte Internal Developer Platform restano cataloghi di template parametrizzati. In questo talk vediamo come costruire piattaforme ispirate a Kubernetes che espongono vere API spec-driven: l'utente dichiara l'outcome desiderato e la piattaforma è libera di evolvere motore di provisioning, pattern interni e cloud backend senza rompere il contratto. Terraform, Helm e le API cloud diventano motori di esecuzione dietro una spec tipizzata, una base stabile anche per gli agenti AI, chiudendo con la mappatura dei pattern Kubernetes (desired state, controller, reconcile loop) sull'architettura di un agente AI affidabile.",
+    "tags": [
+      "Talk",
+      "Platform Engineering",
+      "Kubernetes",
+      "Infrastructure as Code",
+      "Conference",
+      "AI Agents"
+    ],
+    "link": "https://www.containerday.it/archivio-talk/platform-api-spec-driven-la-nuova-evoluzione-dellinfrastructure-as-code/",
+    "video": "PTIr8NIQrHs",
+    "fact": "Dalle IDP basate su template a piattaforme con API spec-driven: il contratto è l'outcome, non il template.",
+    "featured": true
+  },
+  {
     "title": "Costruire una Internal Developer Platform: GitOps, Multi-Tenancy e astrazione dei servizi",
     "event": "Incontro DevOps Italia 2026",
     "year": 2026,
@@ -19,17 +40,24 @@
     ],
     "link": "https://www.incontrodevops.it/talk/costruire-una-internal-developer-platform-gitops-multi-tenancy-e-astrazione-dei-servizi/",
     "fact": "Caso pratico: costruzione di una Internal Developer Platform multi-tenant con Kubernetes e GitOps, usando Aruba Cloud come esempio concreto ma applicabile a qualsiasi cloud provider.",
-    "featured": true
+    "featured": true,
+    "video": "yxSZE_2LHeM"
   },
   {
-  "title": "The operator's mindset: customize Kubernetes for your applications",
+    "title": "The operator's mindset: customize Kubernetes for your applications",
     "event": "Codemotion Milan 2025",
     "year": 2025,
     "pubtype": "Conference",
     "city": "Milano, Italy",
     "date": "2025-10-14",
-  "description": "Kubernetes has become the de facto standard for container orchestration. Its standardized APIs enable consistent application deployment across different environments, whether on public cloud or bare metal.\nBeyond just running workloads, Kubernetes offers powerful extensibility, allowing the platform to adapt to your applications, manage their lifecycles, and automate operations.\n\nIn this talk, we will explore how our applications can take full advantage of the Kubernetes orchestration platform, by extending its APIs with Custom Resources and developing Kubernetes operators customizing its behavior.\nHowever, to build a Kubernetes operator, you must think as an operator, act as an operator!\nWe will walk through the core concepts and components behind operators, and together, we will build a real Kubernetes-native application step by step.",
-    "tags": ["Talk", "Cloud Native", "Conference", "Codemotion", "Community"],
+    "description": "Kubernetes has become the de facto standard for container orchestration. Its standardized APIs enable consistent application deployment across different environments, whether on public cloud or bare metal.\nBeyond just running workloads, Kubernetes offers powerful extensibility, allowing the platform to adapt to your applications, manage their lifecycles, and automate operations.\n\nIn this talk, we will explore how our applications can take full advantage of the Kubernetes orchestration platform, by extending its APIs with Custom Resources and developing Kubernetes operators customizing its behavior.\nHowever, to build a Kubernetes operator, you must think as an operator, act as an operator!\nWe will walk through the core concepts and components behind operators, and together, we will build a real Kubernetes-native application step by step.",
+    "tags": [
+      "Talk",
+      "Cloud Native",
+      "Conference",
+      "Codemotion",
+      "Community"
+    ],
     "link": "https://conferences.codemotion.com/milan2025",
     "fact": "Live demo: building a Kubernetes operator from scratch for real-world applications.",
     "featured": true
@@ -42,7 +70,12 @@
     "city": "Bologna, Italy",
     "date": "2025-06-24",
     "description": "Kubernetes has become a benchmark for cloud innovation. This session explores how a Kubernetes-based approach was used to design and implement SECA’s advanced cloud APIs, strengthening digital infrastructure. Practical use cases highlight the benefits of this architecture and the importance of the open-source community in its evolution. Kubernetes is presented not just as a technical tool, but as the foundation for the next level of cloud innovation.",
-    "tags": ["Talk","Containers","Cloud Computing", "CNCF"],
+    "tags": [
+      "Talk",
+      "Containers",
+      "Cloud Computing",
+      "CNCF"
+    ],
     "link": "https://cloudnativedaysitaly.org/agenda/session-4-track1",
     "fact": "Showcased multi-cloud federation and AI workload mobility with Aruba Managed Kubernetes and Liqo.",
     "featured": true
@@ -55,7 +88,13 @@
     "city": "Bologna, Italy",
     "date": "2024-06-20",
     "description": "Aruba Managed Kubernetes and Liqo offer new ways to address multi-cloud and AI challenges. Aruba Managed Kubernetes simplifies deployment and ensures security and high availability. Liqo enables multi-cloud federation, effective resource management, and workload mobility. Together, they optimize the AI value chain, enable GPU sharing, and manage complex cloud architectures, increasing efficiency and opening new paths for innovation in the hybrid cloud space.",
-    "tags": ["Talk", "Containers","Kubernetes","Cloud Computing", "CNCF"],
+    "tags": [
+      "Talk",
+      "Containers",
+      "Kubernetes",
+      "Cloud Computing",
+      "CNCF"
+    ],
     "link": "https://techfromthenet.it/2024/06/25/aruba-cloud-ai-kubernetes-community-days-2024/",
     "fact": "Explored how Kubernetes APIs and open source community drive the next standard for European cloud innovation.",
     "featured": true

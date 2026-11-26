@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="resume-section">
+  <div class="section-inner">
+    <h1 class="page-title reveal">{{ .Title }}</h1>
+    {{ with .Content }}<div class="page-intro reveal">{{ . }}</div>{{ end }}
+    <div class="pub-grid">
+      {{ range site.Data.publications }}
+        {{ partial "publication-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
