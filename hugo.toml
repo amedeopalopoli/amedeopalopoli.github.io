@@ -12,7 +12,7 @@ address = "Gorgonzola | Milan, Italy"
 email = "amedeo.palopoli@gmail.com"
 firstName = "Amedeo"
 lastName = "Palopoli"
-profileImage = "images/profile.jpg"
+profileImage = "images/profile.jpeg"
 showCertifications = true
 # Homepage sections, in order. Each one maps to layouts/partials/sections/<name>.html
 sections = ["skills", "publications", "talks", "experience", "education", "contact"]
