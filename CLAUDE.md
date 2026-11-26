@@ -4,48 +4,42 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal website for Amedeo Palopoli (amedeopalopoli.com), built with **Hugo** using the `hugo-resume` theme (included as a git submodule in `themes/hugo-resume/`). Deployed automatically to GitHub Pages via GitHub Actions on every push to `main`.
+Personal website for Amedeo Palopoli (amedeopalopoli.com), built with **Hugo** (no theme: all templates live in `layouts/`). No CSS/JS framework: one stylesheet and one script, processed by Hugo Pipes (minified + fingerprinted). Deployed automatically to GitHub Pages via GitHub Actions on every push to `main`.
 
 ## Commands
 
 ```bash
-# Serve locally with live reload
-hugo server
-
-# Build for production
-hugo --minify
-
-# Create new content using archetypes
-hugo new blog/post-name.md
-hugo new projects/creations/project-name.md
-hugo new projects/contributions/project-name.md
-hugo new publications/pub-name.md
+hugo server        # serve locally with live reload
+hugo --minify      # production build (same as CI)
 ```
+
+The Hugo version is pinned in `.github/workflows/deploy.yaml` — use the same version locally.
 
 ## Architecture
 
-Content is driven by two mechanisms:
+**Data files** (`data/*.json`) drive the homepage sections:
+- `skills.json`, `experience.json`, `education.json`, `certifications.json`
+- `publications.json` — also rendered at `/publications/`
+- `talks.json` — also rendered at `/talks/`. Entries are listed in file order (newest first). Optional `video` = YouTube video ID (rendered as a click-to-load embed); `date` is `YYYY-MM-DD` (falls back to `year` when empty).
 
-**Data files** (`data/*.json`) — structured data rendered directly on the homepage by the theme:
-- `data/skills.json` — skill groups shown on the skills section
-- `data/experience.json` — work history
-- `data/education.json` — academic background
-- `data/certifications.json` — professional certifications
-- `data/publications.json` — academic/technical publications (also renders at `/publications/`)
-- `data/talks.json` — conference talks (renders at `/talks/`)
-- `data/boards.json` — board memberships
+**Content** (`content/`):
+- `_index.md` — homepage bio
+- `contact/index.md` — contact text + `email`/`linkedin` params
+- `talks/_index.md`, `publications/_index.md` — section pages
 
-**Markdown content** (`content/`) — richer pages with full layout support:
-- `content/_index.md` — homepage bio/summary text
-- `content/blog/` — blog posts
-- `content/skills/_index.md`, `content/contact/index.md`, `content/search.md` — section pages
+**Templates** (`layouts/`):
+- `_default/baseof.html` + `partials/head.html` (meta, Open Graph, JSON-LD Person) + `partials/nav.html` (sidebar on desktop, top bar + burger on mobile)
+- `index.html` renders `partials/about.html` then one `partials/sections/<name>.html` per entry of `params.sections` in `hugo.toml`
+- `partials/talk-card.html`, `partials/publication-card.html` are shared by homepage and section pages
+
+**Assets**: `assets/css/site.css` (design tokens on `:root`, dark mode via `prefers-color-scheme`), `assets/js/site.js` (mobile menu, active-section highlight, reveal-on-scroll, YouTube lite embed, email link).
 
 ## Site configuration
 
-`hugo.toml` controls which sections appear via `params.sections`. To show/hide a section (e.g. boards, certifications), toggle the corresponding boolean params (`showBoards`, `showCertifications`, etc.) or edit the `sections` array.
+`hugo.toml`: personal params (`role`, `tagline`, `address`, `email`, `profileImage`), social `handles` (with Font Awesome `icon` class), and `sections` (order of homepage sections; each must have a matching partial in `layouts/partials/sections/` and a label in `i18n/en.json`).
 
 ## Deployment
 
-Push to `main` → GitHub Actions builds with `hugo --minify` and deploys to the `gh-pages` branch. The workflow uses `PERSONAL_TOKEN` secret. The custom domain `amedeopalopoli.com` is set via the workflow's `cname` parameter.
+Push to `main` → GitHub Actions builds with `hugo --minify` and deploys to the `gh-pages` branch using the `PERSONAL_TOKEN` secret. Custom domain `amedeopalopoli.com` is set via the workflow's `cname` parameter.
 
-The theme is loaded as a **git submodule** (`themes/hugo-resume`). When cloning, use `--recurse-submodules` or run `git submodule update --init`.
+This repo pushes with the personal GitHub account `amedeopalopoli` via `git config core.sshCommand` (key `~/.ssh/id_ed25519_personal`).

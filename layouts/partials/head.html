@@ -1,0 +1,49 @@
+{{- $fullName := printf "%s %s" site.Params.firstName site.Params.lastName -}}
+{{- $title := cond .IsHome (printf "%s — %s" site.Title site.Params.role) (printf "%s | %s" .Title site.Title) -}}
+{{- $desc := cond .IsHome site.Params.description (.Description | default site.Params.description) -}}
+{{- $image := site.Params.profileImage | absURL -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ $fullName }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="{{ site.Params.profileImage | relURL }}">
+
+<meta property="og:type" content="{{ if .IsHome }}profile{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $image }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $image }}">
+
+{{- if .IsHome }}
+{{- $sameAs := slice -}}
+{{- range site.Params.handles }}{{ $sameAs = $sameAs | append .link }}{{ end -}}
+{{- $person := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "name" $fullName
+    "jobTitle" site.Params.role
+    "url" site.BaseURL
+    "image" $image
+    "address" (dict "@type" "PostalAddress" "addressLocality" "Milan" "addressCountry" "IT")
+    "worksFor" (dict "@type" "Organization" "name" "Aruba S.p.A.")
+    "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "University of Bologna")
+    "sameAs" $sameAs
+-}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{- end }}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+{{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ hugo.Generator }}

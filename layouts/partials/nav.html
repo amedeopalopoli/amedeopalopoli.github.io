@@ -1,40 +1,35 @@
-{{ $home := cond .IsHome "" "/" }}
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="sideNav">
-  <a class="navbar-brand js-scroll-trigger" href="{{ if .IsHome }}#page-top{{ else }}{{ "/" | relURL }}{{ end }}">
-    <span class="brand-mobile d-flex d-lg-none align-items-center">
-      <img class="brand-avatar" src="{{ .Site.Params.profileImage | relURL }}" alt="">
-      {{ .Site.Params.firstName }} {{ .Site.Params.lastName }}
-    </span>
-    <span class="d-none d-lg-flex flex-column align-items-center">
-      <img class="img-profile" src="{{ .Site.Params.profileImage | relURL }}" alt="{{ .Site.Params.firstName }} {{ .Site.Params.lastName }}" width="176" height="176">
-      <span class="brand-name">{{ .Site.Params.firstName }} {{ .Site.Params.lastName }}</span>
-      <span class="brand-role">Cloud Architect · Kubeastronaut</span>
-    </span>
-  </a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav">
-      <li class="nav-item">
-        <a class="nav-link js-scroll-trigger" href="{{ $home }}#about">{{ i18n "about" }}</a>
-      </li>
-      {{ range .Site.Params.sections }}
-      <li class="nav-item">
-        <a class="nav-link js-scroll-trigger" href="{{ $home }}#{{ . }}">{{ . | i18n }}</a>
-      </li>
+{{ $home := cond .IsHome "" ("/" | relURL) }}
+{{ $fullName := printf "%s %s" site.Params.firstName site.Params.lastName }}
+<header class="sidebar" id="sideNav">
+  <div class="sidebar-top">
+    <a class="brand" href="{{ if .IsHome }}#page-top{{ else }}{{ "/" | relURL }}{{ end }}">
+      <img class="brand-photo" src="{{ site.Params.profileImage | relURL }}" alt="{{ $fullName }}" width="176" height="176">
+      <span class="brand-text">
+        <span class="brand-name">{{ $fullName }}</span>
+        <span class="brand-role">{{ site.Params.tagline }}</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="site-menu" id="site-menu" aria-label="Main">
+    <div class="site-menu-inner">
+    <ul class="nav-links">
+      <li><a href="{{ $home }}#about">{{ i18n "about" }}</a></li>
+      {{ range site.Params.sections }}
+      <li><a href="{{ $home }}#{{ . }}">{{ i18n . }}</a></li>
       {{ end }}
     </ul>
-    {{ if .Site.Params.showSocializations }}
     <ul class="nav-social">
-      {{ range .Site.Params.handles }}
+      {{ range site.Params.handles }}
       <li>
         <a href="{{ .link }}" title="{{ .name }}" aria-label="{{ .name }}" target="_blank" rel="me noopener">
-          <i class="{{ if .icon }}fa-solid fa-{{ .icon }}{{ else }}fab fa-{{ lower .name }}{{ end }}"></i>
+          <i class="{{ .icon }}"></i>
         </a>
       </li>
       {{ end }}
     </ul>
-    {{ end }}
-  </div>
-</nav>
+    </div>
+  </nav>
+</header>

@@ -1,71 +1,39 @@
 title = "Amedeo Palopoli"
 baseURL = "https://amedeopalopoli.com/"
-theme = "hugo-resume"
 languageCode = "en-us"
-PygmentsCodeFences = true
-PygmentsCodeFencesGuessSyntax = true
-PygmentsStyle = "monokai"
 enableGitInfo = false
-
-[[menu.main]]
-name = "Contact"
-url = "#contact"
-weight = 50
-
-[[menu.main]]
-name = "Publications"
-url = "/publications/"
-weight = 60
-
-[[menu.main]]
-name = "Talks"
-url = "/talks/"
-weight = 70
-
+disableKinds = ["taxonomy", "term", "RSS"]
 
 [params]
+description = "Amedeo Palopoli — Cloud Architect @ Aruba Cloud, CNCF Kubeastronaut. Talks, publications and experience on Kubernetes, platform engineering and cloud-native."
+role = "Cloud Architect @ Aruba Cloud"
+tagline = "Cloud Architect · Kubeastronaut"
 address = "Gorgonzola | Milan, Italy"
 email = "amedeo.palopoli@gmail.com"
 firstName = "Amedeo"
 lastName = "Palopoli"
-phone = "+39 338 8928209"
 profileImage = "images/profile.jpg"
-showQr = true
-showContact = false
-showBoards  = false
 showCertifications = true
-showSocializations = true
-linkedin = "https://linkedin.com/in/yourname"
-sections = ["skills","publications","talks","experience","education","contact"]
-
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
-
-ignoreLogs = ["warning-goldmark-raw-html"]
-
-[params.google]
-
-[params.google.analytics]
-trackerID = "XX-123446-01"
+# Homepage sections, in order. Each one maps to layouts/partials/sections/<name>.html
+sections = ["skills", "publications", "talks", "experience", "education", "contact"]
 
 [[params.handles]]
-    name = "LinkedIn"
-    link = "https://www.linkedin.com/in/amedeo-palopoli-491b2a75/"
+  name = "LinkedIn"
+  link = "https://www.linkedin.com/in/amedeo-palopoli-491b2a75/"
+  icon = "fa-brands fa-linkedin"
 
 [[params.handles]]
-    name = "GitHub"
-    link = "https://github.com/amedeopalopoli"
+  name = "GitHub"
+  link = "https://github.com/amedeopalopoli"
+  icon = "fa-brands fa-github"
 
 [[params.handles]]
-    name = "Google Scholar"
-    link = "https://scholar.google.com/citations?user=ATOpCfMAAAAJ&hl=it"
-    icon = "graduation-cap"
-    
+  name = "Google Scholar"
+  link = "https://scholar.google.com/citations?user=ATOpCfMAAAAJ&hl=it"
+  icon = "fa-solid fa-graduation-cap"
 
-[outputs]
-home = ["HTML", "JSON"]
+[markup.goldmark.renderer]
+  unsafe = true
 
-[taxonomies]
-tag = "tags"
+[sitemap]
+  changefreq = "monthly"

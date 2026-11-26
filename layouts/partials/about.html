@@ -1,40 +1,43 @@
-<section class="resume-section hero" id="about">
-  <div class="hero-grid">
-    <div class="hero-text reveal">
-      <span class="eyebrow"><span class="dot"></span> Cloud Architect @ Aruba Cloud</span>
-      <h1>{{ .Site.Params.firstName }} <span class="text-gradient">{{ .Site.Params.lastName }}</span></h1>
-      <div class="hero-meta">
-        <span><i class="fa-solid fa-location-dot"></i> {{ .Site.Params.address }}</span>
-        <a href="mailto:{{ substr .Site.Params.email 0 5 }}-remove-{{ substr .Site.Params.email 5 }}" class="js-mail"><i class="fa-regular fa-envelope"></i> {{ substr .Site.Params.email 0 5 }}<span style="display:none">-remove-</span>{{ substr .Site.Params.email 5 }}</a>
+{{ $fullName := printf "%s %s" site.Params.firstName site.Params.lastName }}
+<section class="section hero" id="about">
+  <div class="section-inner">
+    <div class="hero-grid">
+      <div class="hero-text reveal">
+        <span class="eyebrow"><span class="dot"></span> {{ site.Params.role }}</span>
+        <h1>{{ site.Params.firstName }} <span class="text-gradient">{{ site.Params.lastName }}</span></h1>
+        <div class="hero-meta">
+          <span><i class="fa-solid fa-location-dot"></i> {{ site.Params.address }}</span>
+          {{ with site.Params.email }}
+          <a href="#" class="js-mail" data-u="{{ index (split . "@") 0 }}" data-d="{{ index (split . "@") 1 }}"><i class="fa-regular fa-envelope"></i> {{ index (split . "@") 0 }}<span aria-hidden="true">&#64;</span>{{ index (split . "@") 1 }}</a>
+          {{ end }}
+        </div>
+        <div class="hero-bio">{{ .Content }}</div>
+        <div class="hero-actions">
+          <a class="btn-pill btn-primary-pill" href="#talks"><i class="fa-solid fa-microphone"></i> Talks</a>
+          {{ range site.Params.handles }}
+          <a class="btn-pill" href="{{ .link }}" target="_blank" rel="me noopener"><i class="{{ .icon }}"></i> {{ .name }}</a>
+          {{ end }}
+        </div>
       </div>
-      <div class="hero-bio">{{ .Content }}</div>
-      <div class="hero-actions">
-        <a class="btn-pill btn-primary-pill js-scroll-trigger" href="#talks"><i class="fa-solid fa-microphone"></i> Talks</a>
-        {{ range .Site.Params.handles }}
-        <a class="btn-pill" href="{{ .link }}" target="_blank" rel="me noopener">
-          <i class="{{ if .icon }}fa-solid fa-{{ .icon }}{{ else }}fab fa-{{ lower .name }}{{ end }}"></i> {{ .name }}
-        </a>
-        {{ end }}
+      <div class="hero-photo reveal">
+        <img src="{{ site.Params.profileImage | relURL }}" alt="{{ $fullName }}" width="140" height="140">
       </div>
     </div>
-    <div class="hero-photo reveal d-lg-none">
-      <img src="{{ .Site.Params.profileImage | relURL }}" alt="{{ .Site.Params.firstName }} {{ .Site.Params.lastName }}" width="220" height="220">
-    </div>
-  </div>
 
-  {{ if .Site.Params.showCertifications }}
-  <div class="cert-block reveal">
-    <h3 class="block-title">{{ i18n "certifications" }}</h3>
-    <ul class="cert-list">
-      {{ range .Site.Data.certifications }}
-      <li>
-        {{ if .proof }}<a href="{{ .proof }}" target="_blank" rel="noopener" title="{{ .description }}">{{ else }}<span title="{{ .description }}">{{ end }}
-          <img src="{{ .badge }}" alt="{{ .name }}" loading="lazy">
-          <span>{{ .name }}</span>
-        {{ if .proof }}</a>{{ else }}</span>{{ end }}
-      </li>
-      {{ end }}
-    </ul>
+    {{ if site.Params.showCertifications }}
+    <div class="cert-block reveal">
+      <h2 class="block-title">{{ i18n "certifications" }}</h2>
+      <ul class="cert-list">
+        {{ range site.Data.certifications }}
+        <li>
+          {{ if .proof }}<a href="{{ .proof }}" target="_blank" rel="noopener" title="{{ .description }}">{{ else }}<span title="{{ .description }}">{{ end }}
+            <img src="{{ .badge }}" alt="{{ .name }}" loading="lazy" width="60" height="60">
+            <span>{{ .name }}</span>
+          {{ if .proof }}</a>{{ else }}</span>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
   </div>
-  {{ end }}
 </section>

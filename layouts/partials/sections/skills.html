@@ -1,0 +1,23 @@
+<section class="section" id="skills">
+  <div class="section-inner">
+    <h2 class="section-title reveal">{{ i18n "skills" }}</h2>
+    <div class="skills-grid">
+      {{ range site.Data.skills }}
+      <div class="card skill-group reveal">
+        <div class="card-body-x">
+          <h3 class="skill-group-title">{{ .grouping }}</h3>
+          <ul class="skill-list">
+            {{ range .skills }}
+              {{ if reflect.IsMap . }}
+                <li>{{ with .link }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ with .link }}</a>{{ end }}</li>
+              {{ else }}
+                <li>{{ . }}</li>
+              {{ end }}
+            {{ end }}
+          </ul>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

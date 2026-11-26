@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{ partial "about.html" . }}
+  {{ range site.Params.sections }}
+    {{ partial (printf "sections/%s.html" .) $ }}
+  {{ end }}
+{{ end }}
