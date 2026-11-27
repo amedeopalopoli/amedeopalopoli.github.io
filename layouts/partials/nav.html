@@ -3,6 +3,7 @@
 <header class="sidebar" id="sideNav">
   <div class="sidebar-top">
     <a class="brand" href="{{ if .IsHome }}#page-top{{ else }}{{ "/" | relURL }}{{ end }}">
+      <img class="brand-logo" src="{{ "favicon.svg" | relURL }}" alt="" width="38" height="38">
       <img class="brand-photo" src="{{ site.Params.profileImage | relURL }}" alt="{{ $fullName }}" width="176" height="176">
       <span class="brand-text">
         <span class="brand-name">{{ $fullName }}</span>

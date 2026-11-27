@@ -114,7 +114,8 @@ a:hover, a:focus-visible { color: var(--accent-2); }
 }
 .brand { display: flex; align-items: center; gap: .7rem; color: #fff; }
 .brand:hover { color: #fff; }
-.brand-photo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.brand-logo { width: 38px; height: 38px; }
+.brand-photo { display: none; object-fit: cover; border-radius: 50%; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-name { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; }
 .brand-role { font-size: .75rem; color: var(--side-text); }
@@ -179,7 +180,9 @@ a:hover, a:focus-visible { color: var(--accent-2); }
   .sidebar-top { height: auto; padding: 0; margin-bottom: 1.75rem; }
   .nav-toggle { display: none; }
   .brand { flex-direction: column; text-align: center; width: 100%; gap: 1.1rem; }
+  .brand-logo { display: none; }
   .brand-photo {
+    display: block;
     width: 176px; height: 176px; padding: 4px;
     background: var(--gradient);
     box-shadow: 0 18px 40px -12px rgba(91, 91, 246, .55);
